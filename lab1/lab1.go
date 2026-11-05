@@ -299,10 +299,137 @@ func task4() {
 	}
 }
 
+func task5() {
+	rows := readInt("Введіть кількість рядків: ")
+	cols := readInt("Введіть кількість стовпців: ")
+	if rows < 1 || cols < 1 {
+		fmt.Println("Помилка: розміри мають бути додатними.")
+		return
+	}
+
+	matrix := make([][]int, rows)
+	for i := range matrix {
+		matrix[i] = readInts(fmt.Sprintf("Введіть %d чисел для рядка %d:", cols, i+1), cols)
+	}
+
+	fmt.Println("Матриця:")
+	for _, row := range matrix {
+		fmt.Println(row)
+	}
+
+	found := false
+	for j := 0; j < cols; j++ {
+		evenProduct := false
+		for i := 0; i < rows; i++ {
+			if matrix[i][j] < 0 && matrix[i][j]%2 == 0 {
+				evenProduct = true
+				break
+			}
+		}
+		if !evenProduct {
+			continue
+		}
+
+		fmt.Printf("Стовпець %d (добуток від'ємних парний):", j+1)
+		for i := 0; i < rows; i++ {
+			if matrix[i][j] > 0 && matrix[i][j]%7 == 0 {
+				fmt.Printf(" %d", matrix[i][j])
+				found = true
+			}
+		}
+		fmt.Println()
+	}
+
+	if !found {
+		fmt.Println("Підходящих елементів не знайдено")
+	}
+}
+
+func task6() {
+	fmt.Print("Введіть рядок: ")
+	line, _ := reader.ReadString('\n')
+
+	words := strings.Fields(line)
+	for i, w := range words {
+		r := []rune(w)
+		words[i] = string(append(r[1:], r[0]))
+	}
+
+	fmt.Println("Результат:", strings.Join(words, " "))
+}
+
+type Student struct {
+	Name string
+	Kurs int
+	Rating float64
+}
+
+func printStudents(students []Student) {
+	for i, s := range students {
+		fmt.Printf("%d. %s, курс %d, рейтинг %.2f\n", i+1, s.Name, s.Kurs, s.Rating)
+	}
+}
+
+func task7() {
+	n := readInt("Введіть кількість студентів: ")
+	if n < 1 {
+		fmt.Println("Помилка: кількість має бути додатною.")
+		return
+	}
+
+	students := make([]Student, n)
+	for i := range students {
+		fmt.Printf("Студент %d\n", i+1)
+		fmt.Print("  Ім'я: ")
+		name, _ := reader.ReadString('\n')
+		students[i].Name = strings.TrimSpace(name)
+		students[i].Kurs = readInt("  Курс: ")
+		for {
+			fmt.Print("  Рейтинг: ")
+			line, _ := reader.ReadString('\n')
+			r, err := strconv.ParseFloat(strings.TrimSpace(line), 64)
+			if err == nil {
+				students[i].Rating = r
+				break
+			}
+			fmt.Println("Помилка: введіть число.")
+		}
+	}
+
+	fmt.Println("\nУсі студенти:")
+	printStudents(students)
+
+	fmt.Println("\nСтуденти п'ятого курсу:")
+	found := false
+	for _, s := range students {
+		if s.Kurs == 5 {
+			fmt.Printf("  %s, рейтинг %.2f\n", s.Name, s.Rating)
+			found = true
+		}
+	}
+	if !found {
+		fmt.Println("  Таких студентів немає")
+	}
+
+	k1 := readInt("\nВведіть K1: ")
+	k2 := readInt("Введіть K2: ")
+	if k1 < 1 || k2 < k1 || k2 > len(students) {
+		fmt.Println("Помилка: має бути 1 <= K1 <= K2 <= кількість студентів.")
+		return
+	}
+
+	students = append(students[:k1-1], students[k2:]...)
+
+	fmt.Println("\nМасив після видалення:")
+	printStudents(students)
+}
 
 func main() {
-	// task1()
-	// task2()
-	// task3()
+	task1()
+	task2()
+	task3()
 	task4()
+	task5()
+	task6()
+	task7()
 }
