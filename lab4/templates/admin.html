@@ -1,0 +1,81 @@
+{{define "content"}} {{if not .Authenticated}}
+
+<h1>Вхід адміністратора</h1>
+
+<div class="card" style="max-width: 360px">
+  <form method="post" action="/admin/login">
+    <label>Логін</label><br />
+    <input name="username" placeholder="Введіть логін" required /><br />
+
+    <label>Пароль</label><br />
+    <input
+      name="password"
+      type="password"
+      placeholder="Введіть пароль"
+      required
+    /><br /><br />
+
+    {{if .Error}}
+    <div class="err">{{.Error}}</div>
+    {{end}}
+
+    <button type="submit">Увійти</button>
+  </form>
+</div>
+
+{{else}}
+
+<h1>Керування товарами</h1>
+
+<div class="card" style="max-width: 420px">
+  <h3>Додати товар</h3>
+  <form method="post" action="/admin/add">
+    <input name="name" placeholder="Назва" required /><br />
+    <input name="category" placeholder="Категорія" required /><br />
+    <input
+      name="price"
+      type="number"
+      step="0.01"
+      min="0.01"
+      placeholder="Ціна"
+      required
+    /><br />
+    <button>Додати</button>
+  </form>
+</div>
+
+<h2>Існуючі товари</h2>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Назва</th>
+    <th>Категорія</th>
+    <th>Ціна</th>
+    <th></th>
+  </tr>
+  {{range .Products}}
+  <tr>
+    <td>{{.ID}}</td>
+    <td>{{.Name}}</td>
+    <td>{{.Category}}</td>
+    <td>{{printf "%.2f" .Price}}</td>
+    <td>
+      <form
+        method="post"
+        action="/admin/delete"
+        onsubmit="return confirm('Видалити?');"
+      >
+        <input type="hidden" name="id" value="{{.ID}}" />
+        <button class="red">Видалити</button>
+      </form>
+    </td>
+  </tr>
+  {{end}}
+</table>
+
+<form method="post" action="/admin/logout" style="margin-top: 20px">
+  <button type="submit">Вийти</button>
+</form>
+
+{{end}} {{end}}

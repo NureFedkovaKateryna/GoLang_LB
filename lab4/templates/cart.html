@@ -1,0 +1,60 @@
+{{define "content"}}
+<h1>Кошик</h1>
+{{if .Lines}}
+<form method="post" action="/pay">
+  <table>
+    <tr>
+      <th></th>
+      <th>Товар</th>
+      <th>Ціна</th>
+      <th>К-сть</th>
+      <th>Сума</th>
+      <th></th>
+    </tr>
+    {{range .Lines}}
+    <tr>
+      <td><input type="checkbox" name="sel" value="{{.ID}}" checked /></td>
+      <td>{{.Name}}</td>
+      <td>{{printf "%.2f" .Price}}</td>
+      <td>{{.Qty}}</td>
+      <td>{{printf "%.2f" .Sum}}</td>
+      <td>
+        <button
+          class="red"
+          formaction="/cart/remove?id={{.ID}}"
+          formmethod="post"
+          formnovalidate
+        >
+          ✕
+        </button>
+      </td>
+    </tr>
+    {{end}}
+  </table>
+  <p class="muted">
+    Загалом у кошику: {{printf "%.2f" .Total}} ₴. Оплачуються лише відмічені
+    товари.
+  </p>
+  <h2>Оплата карткою</h2>
+  <div class="card" style="max-width: 380px">
+    <input
+      name="card"
+      placeholder="Номер картки"
+      value="4242 4242 4242 4242"
+      style="width: 95%"
+    /><br />
+    <input
+      name="holder"
+      placeholder="Власник"
+      value="IVAN IVANENKO"
+      style="width: 95%"
+    /><br />
+    <input name="exp" placeholder="MM/YY" value="12/30" style="width: 60px" />
+    <input name="cvv" placeholder="CVV" value="123" style="width: 50px" />
+    <p class="muted">Імітація оплати. Реальні списання не виконуються.</p>
+    <button>Сплатити вибране</button>
+  </div>
+</form>
+{{else}}
+<p>Кошик порожній.</p>
+{{end}}{{end}}

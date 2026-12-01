@@ -1,0 +1,19 @@
+{{define "content"}}
+<h1>Оплата успішна ✔</h1>
+<p>Замовлення №{{.Order.ID}} від {{.Order.Date.Format "02.01.2006 15:04"}}</p>
+<table>
+  <tr>
+    <th>Товар</th>
+    <th>Ціна</th>
+    <th>К-сть</th>
+  </tr>
+  {{range .Order.Items}}
+  <tr>
+    <td>{{.Name}}</td>
+    <td>{{printf "%.2f" .Price}}</td>
+    <td>{{.Qty}}</td>
+  </tr>
+  {{end}}
+</table>
+<p><b>Разом: {{printf "%.2f" .Order.Total}} ₴</b></p>
+<a class="btn" href="/">До каталогу</a>{{end}}

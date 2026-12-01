@@ -1,0 +1,26 @@
+{{define "content"}}
+<h1>Каталог товарів</h1>
+<div class="grid">
+  {{range .Products}}
+  <div class="card">
+    <h3>{{.Name}}</h3>
+    <div class="muted">{{.Category}}</div>
+    <div class="price">{{printf "%.2f" .Price}} ₴</div>
+    <form method="post" action="/cart/add">
+      <input type="hidden" name="id" value="{{.ID}}" />
+      <input
+        type="number"
+        name="qty"
+        value="1"
+        min="1"
+        max="99"
+        style="width: 60px"
+      />
+      <button>У кошик</button>
+    </form>
+  </div>
+  {{else}}
+  <p>Товарів немає.</p>
+  {{end}}
+</div>
+{{end}}

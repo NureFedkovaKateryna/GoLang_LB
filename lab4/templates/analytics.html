@@ -1,0 +1,77 @@
+{{define "content"}}
+<h1>Аналітика продажів</h1>
+<div class="kpi">
+  <div>Замовлень<b>{{.A.TotalOrders}}</b></div>
+  <div>Унікальних покупців<b>{{.A.UniqueBuyers}}</b></div>
+  <div>Середній чек<b>{{printf "%.2f" .A.Avg}} ₴</b></div>
+  <div>Медіанний чек<b>{{printf "%.2f" .A.Median}} ₴</b></div>
+  <div>Найбільше покупок<b>{{.A.MaxDay}}</b>{{.A.MaxCnt}} замовл.</div>
+  <div>Найменше покупок<b>{{.A.MinDay}}</b>{{.A.MinCnt}} замовл.</div>
+  <div>Найпопулярніший товар<b>{{.A.TopProduct}}</b></div>
+</div>
+
+<h2>Кількість покупців та замовлень по днях</h2>
+{{range .A.Days}}
+<div class="bar">
+  <span class="l">{{.Date}} · покупців: {{.Buyers}}</span>
+  <span class="t"><div class="f" style="width:{{.Pct}}%"></div></span
+  ><span class="v">{{.Orders}}</span>
+</div>
+{{end}}
+
+<h2>Частота купівлі товарів (кількість замовлень з товаром)</h2>
+{{range .A.TopProducts}}
+<div class="bar">
+  <span class="l">{{.Label}}</span
+  ><span class="t"><div class="f" style="width:{{.Pct}}%"></div></span
+  ><span class="v">{{printf "%.0f" .Value}}</span>
+</div>
+{{end}}
+
+<h2>Що купують разом з «{{.A.TopProduct}}»</h2>
+{{range .A.With}}
+<div class="bar">
+  <span class="l">{{.Label}}</span
+  ><span class="t"><div class="f" style="width:{{.Pct}}%"></div></span
+  ><span class="v">{{printf "%.0f" .Value}}</span>
+</div>
+{{end}}
+
+<h2>Найчастіші комбінації товарів (2–3 товари)</h2>
+<table>
+  <tr>
+    <th>Комбінація</th>
+    <th>Разів</th>
+    <th></th>
+  </tr>
+  {{range .A.Frequent}}
+  <tr>
+    <td>{{.Items}}</td>
+    <td>{{.Count}}</td>
+    <td style="width: 35%">
+      <div class="bar">
+        <span class="t"><div class="f" style="width:{{.Pct}}%"></div></span>
+      </div>
+    </td>
+  </tr>
+  {{end}}
+</table>
+
+<h2>Найрідші комбінації</h2>
+<p class="muted">
+  Мінімальна частота: {{.A.RareMin}} раз(и). Таких комбінацій:
+  {{.A.RareMinCount}} (показано до 10).
+</p>
+<table>
+  <tr>
+    <th>Комбінація</th>
+    <th>Разів</th>
+  </tr>
+  {{range .A.Rare}}
+  <tr>
+    <td>{{.Items}}</td>
+    <td>{{.Count}}</td>
+  </tr>
+  {{end}}
+</table>
+{{end}}
