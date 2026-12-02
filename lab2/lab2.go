@@ -229,12 +229,42 @@ func bestBrand(parks *[parksCount]Park) (string, float64) {
 	return bestB, bestSum
 }
 
+func (c *Car) TotalKm() float64 {
+	sum := 0.0
+	for _, km := range c.Km {
+		sum += km
+	}
+	return sum
+}
+
+func (c *Car) TotalRevenue() float64 {
+	sum := 0.0
+	for _, rev := range c.Revenue {
+		sum += rev
+	}
+	return sum
+}
+
+func (p *Park) PrintCars() {
+	fmt.Printf("%s:\n", p.Name)
+	fmt.Printf("  %-3s %-10s %-15s %10s %10s\n", "№", "Держномер", "Марка", "Км", "Виручка")
+	for i := range p.Cars {
+		c := &p.Cars[i]
+		fmt.Printf("  %-3d %-10s %-15s %10.0f %10.0f\n", i+1, c.Number, c.Brand, c.TotalKm(), c.TotalRevenue())
+	}
+}
+
 func task2() {
 	r := rand.New(rand.NewSource(1))
 	var parks [parksCount]Park
 	for i := range parks {
 		parks[i].Name = fmt.Sprintf("Автопарк %d", i+1)
 		parks[i].Fill(i+1, r)
+	}
+
+	for i := range parks {
+		parks[i].PrintCars()
+		fmt.Println()
 	}
 
 	fmt.Println("Загальний кілометраж по днях:")
