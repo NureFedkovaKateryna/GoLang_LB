@@ -2,6 +2,7 @@ package main
 
 import (
 	"crypto/rand"
+	"embed"
 	"encoding/hex"
 	"flag"
 	"fmt"
@@ -27,7 +28,7 @@ type Product struct {
 type Item struct {
 	Name  string
 	Price float64
-	Quanity   int
+	Qty   int
 }
 
 type Order struct {
@@ -40,7 +41,7 @@ type Order struct {
 func (o Order) Total() float64 {
 	t := 0.0
 	for _, i := range o.Items {
-		t += i.Price * float64(i.Quanity)
+		t += i.Price * float64(i.Qty)
 	}
 	return t
 }
@@ -49,7 +50,7 @@ type CartLine struct {
 	ID    int
 	Name  string
 	Price float64
-	Quantity   int
+	Qty   int
 	Sum   float64
 }
 
@@ -351,12 +352,14 @@ func validateCard(num, exp, cvv, holder string) string {
 	return ""
 }
 
+var templatesFS embed.FS
+
 var tpls = map[string]*template.Template{}
 
 func initTemplates() {
     for _, name := range []string{"catalog", "cart", "receipt", "admin", "analytics"} {
         tpls[name] = template.Must(
-            template.ParseFiles("templates/layout.html", "templates/"+name+".html"),
+            template.ParseFS(templatesFS, "templates/layout.html", "templates/"+name+".html"),
         )
     }
 }
